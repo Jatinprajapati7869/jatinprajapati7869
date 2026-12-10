@@ -1,0 +1,5 @@
+node_modules/
+.cache/
+.scratch/
+data/mascots/src/
+.DS_Store
