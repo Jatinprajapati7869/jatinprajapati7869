@@ -1,0 +1,27 @@
+{
+  "publicRepos": 64,
+  "lately": "wordtide",
+  "featured": [
+    {
+      "name": "wordtide",
+      "description": "Learn a language while you browse: swaps a few words on English pages into Spanish, French, German, Japanese, Italian or Portuguese, at your level. Offline, no account, no API key. Beginner-friendly issues welcome.",
+      "stars": 4,
+      "url": "https://github.com/Jatinprajapati7869/wordtide",
+      "language": "TypeScript"
+    },
+    {
+      "name": "lessonbinder",
+      "description": "Offline desktop course tracker for local video/PDF courses, with built-in Anki flashcards, notes, subtitles and progress tracking. No account, no cloud.",
+      "stars": 2,
+      "url": "https://github.com/Jatinprajapati7869/lessonbinder",
+      "language": "Rust"
+    },
+    {
+      "name": "GitPulse",
+      "description": "A simple clean github contribution widget for windows",
+      "stars": 2,
+      "url": "https://github.com/Jatinprajapati7869/GitPulse",
+      "language": "JavaScript"
+    }
+  ]
+}

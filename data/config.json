@@ -1,0 +1,27 @@
+{
+  "name": "Jatin",
+  "handle": "Jatinprajapati7869",
+  "bio": "20M, learning stuffs.",
+  "place": "Betul",
+  "site": "https://tsuzuri.xyz",
+  "siteLabel": "tsuzuri.xyz",
+  "caption": "jatin, at dusk",
+  "motto": "still learning.",
+  "publicReposFallback": 64,
+  "about": [
+    "Jatin is 20, in Betul, learning stuffs.",
+    "He builds offline tools that run without an account. The one he ships is Tsuzuri."
+  ],
+  "building": {
+    "name": "Tsuzuri",
+    "url": "https://tsuzuri.xyz",
+    "line": "Write the kanji you can already read.",
+    "detail": "2,218 JLPT N5–N1 kanji and 208 kana, with stroke-by-stroke writing, on-device audio, and FSRS reviews."
+  },
+  "legal": {
+    "name": "tsuzuri-legal",
+    "url": "https://github.com/Jatinprajapati7869/tsuzuri-legal"
+  },
+  "featured": ["wordtide", "lessonbinder", "GitPulse"],
+  "label": "from the desk"
+}

@@ -1,0 +1,9 @@
+ts	phase	decision	why	evidence	result
+2026-12-10T11:10:00Z	start	replace the trophy-card README with an original night scene	the profile is only generated stat cards, and the owner wants a chimney-style scene of his own	README.md	open
+2026-12-10T11:14:00Z	shape	one renderer reads config JSON plus palette-row frames and writes the SVGs	words, pixels, and live numbers each have one file, and the action only has to run one command	scripts/render.mjs	kept
+2026-12-10T11:14:00Z	shape	delete the summary-card workflow and the 2077 SVGs	that job rewrites README.md on a schedule and would erase the new scene	.github/workflows/refresh.yml	removed
+2026-12-10T11:18:00Z	scene	paint the night panel inside the SVG	a transparent night drawing disappears on the white GitHub theme	assets/hero-dark.svg	reads on #0d1117 and #ffffff
+2026-12-10T11:20:00Z	sprite	ship a 30x50 placeholder drawn in code, with a four-frame blink	the owner will send PNG frames later, and the profile should look finished now	data/sprite.json	21 colours, 4 frames
+2026-12-10T11:24:00Z	kanji	draw 綴 as a solid 20x20 pixel stamp instead of a sparse star mesh	the spaced stars did not read as the character in a close crop	data/kanji.txt	close crop reads as 綴
+2026-12-10T11:26:00Z	motion	keep frame 0 fully drawn and stop animation under prefers-reduced-motion	an SVG image can show only the first keyframe	preview/motion-report.json	face blink 108px, reduced-motion diff 0
+2026-12-10T11:27:00Z	urls	commit relative asset paths, and let the action pin a raw URL after it commits	relative paths render on the branch, and a pinned SHA avoids a stale image cache on main	.github/workflows/refresh.yml	workflow written
