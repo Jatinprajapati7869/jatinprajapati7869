@@ -1,0 +1,106 @@
+{
+  "user": "Jatinprajapati7869",
+  "name": "Jatin",
+  "timezone": "Asia/Kolkata",
+  "taglineZh": "学びながら、小さなものをつくる人。",
+  "taglineEn": "Learning as I go, building small things with care.",
+  "motto": {
+    "text": "Ancora imparo.",
+    "zh": "今も、学び続けている。"
+  },
+  "site": {
+    "url": "https://tsuzuri.xyz",
+    "label": "tsuzuri.xyz"
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "w": 1024,
+    "h": 437,
+    "alt": "Jatin portrait",
+    "caption": "the author, at dusk"
+  },
+  "now": {
+    "zh": "",
+    "en": "",
+    "autoZh": "最近は {repo} を触っています。",
+    "autoEn": "Lately: working on {repo}."
+  },
+  "stars": {
+    "caption": "stars on GitHub"
+  },
+  "labels": {
+    "works": {
+      "zh": "つくったもの",
+      "en": "some of my work"
+    },
+    "year": {
+      "zh": "この一年",
+      "en": "the past year"
+    },
+    "more": "ほかにも",
+    "merged": "all merged PRs",
+    "photos": {
+      "zh": "切り取った時間",
+      "en": "time, held still"
+    }
+  },
+  "roles": {
+    "author": {
+      "zh": "作者",
+      "en": "author"
+    },
+    "contributor": {
+      "zh": "{n} 件の PR をマージ",
+      "en": "{n} PRs merged"
+    }
+  },
+  "year": {
+    "zh": "合わせて {contributions} 回のコントリビューション。",
+    "en": "{contributions} contributions in all."
+  },
+  "milestone": "{name} 公開",
+  "footer": {
+    "quote": "千里の道も一歩から。",
+    "caption": "OPEN SOURCE © {year}",
+    "seal": ""
+  },
+  "mascots": {
+    "bunny": {
+      "play": [
+        "idle",
+        "idle",
+        "idle-hop"
+      ],
+      "night": [
+        "sleeping"
+      ]
+    },
+    "elfie": {
+      "play": [
+        "idle"
+      ],
+      "night": [
+        "sleeping"
+      ]
+    }
+  },
+  "works": [
+    {
+      "repo": "Jatinprajapati7869/wordtide",
+      "zh": "ブラウジングしながら語学を学ぶ拡張機能。オフライン完結、アカウント不要。",
+      "en": "Learn a language while you browse: swaps words on English pages into your target language, offline."
+    },
+    {
+      "repo": "Jatinprajapati7869/lessonbinder",
+      "zh": "ローカル動画・PDF講座のためのオフライン学習管理アプリ。Ankiカードや字幕にも対応。",
+      "en": "Offline desktop course tracker for local video & PDF courses, with built-in Anki flashcards, notes and subtitles."
+    }
+  ],
+  "more": [],
+  "photos": {
+    "url": "",
+    "caption": "",
+    "more": "",
+    "items": []
+  }
+}
