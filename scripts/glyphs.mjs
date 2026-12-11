@@ -1,18 +1,18 @@
 // Keeps data/glyphs.json current: the outlines of every character the page sets in its own typefaces,
-// so the page looks the same whatever fonts a visitor has. Latin comes from EB Garamond (regular and
-// italic); Chinese, and Latin inside Chinese sentences, from LXGW WenKai. Both are under the SIL Open
-// Font License. The fonts themselves are only downloaded (into .cache/, not committed) when the page
-// needs a character the cache doesn't have yet, typically after new wording in data/config.json.
+// so the page looks the same whatever fonts a visitor has. Latin comes from Baskervville (regular and
+// italic); Japanese comes from Shippori Mincho (matching jatinprajapati.xyz). Both are under the SIL
+// Open Font License. The fonts themselves are only downloaded (into .cache/, not committed) when the
+// page needs a character the cache doesn't have yet, typically after new wording in data/config.json.
 // Usage: node scripts/glyphs.mjs
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
-const GARAMOND = 'https://raw.githubusercontent.com/google/fonts/f8c1d3d6cc75e30d77130bdcbfbff27e3b6233fe/ofl/ebgaramond';
+const BASKERVVILLE = 'https://raw.githubusercontent.com/google/fonts/main/ofl/baskervville';
 const FONTS = {
-  latin: { file: 'EBGaramond.ttf', url: `${GARAMOND}/EBGaramond%5Bwght%5D.ttf` },
-  italic: { file: 'EBGaramond-Italic.ttf', url: `${GARAMOND}/EBGaramond-Italic%5Bwght%5D.ttf` },
-  kai: { file: 'KleeOne-Regular.ttf', url: 'https://raw.githubusercontent.com/google/fonts/main/ofl/kleeone/KleeOne-Regular.ttf' },
+  latin: { file: 'Baskervville.ttf', url: `${BASKERVVILLE}/Baskervville%5Bwght%5D.ttf` },
+  italic: { file: 'Baskervville-Italic.ttf', url: `${BASKERVVILLE}/Baskervville-Italic%5Bwght%5D.ttf` },
+  kai: { file: 'ShipporiMincho-Regular.ttf', url: 'https://raw.githubusercontent.com/google/fonts/main/ofl/shipporimincho/ShipporiMincho-Regular.ttf' },
 };
 
 // Every font carries printable ASCII and a little punctuation; the Kai font also gets every

@@ -9,8 +9,8 @@
     "zh": "今も、学び続けている。"
   },
   "site": {
-    "url": "https://tsuzuri.xyz",
-    "label": "tsuzuri.xyz"
+    "url": "https://jatinprajapati.xyz",
+    "label": "jatinprajapati.xyz"
   },
   "portrait": {
     "file": "portrait.jpg",
@@ -87,7 +87,7 @@
   "works": [
     {
       "repo": "Jatinprajapati7869/wordtide",
-      "zh": "ブラウジングしながら語学を学ぶ拡張機能。オフライン完結、アカウント不要。",
+      "zh": "いつもの英語記事を読みながら語彙を増やす拡張機能。6言語対応、完全オフライン。",
       "en": "Learn a language while you browse: swaps words on English pages into your target language, offline."
     },
     {
