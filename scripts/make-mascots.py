@@ -4,7 +4,7 @@
   - data/mascots/elfie.json (69x66: Elfaria Albis Serfort from Wistoria, day idle & night sleeping)
 
 Supports two modes:
-  1. Default: high-craft hand-authored chibi pixel-art matrices with smooth frame animations.
+  1. Default: keep the portfolio bunny frames and regenerate Elfie.
   2. --from-png: ingests custom PNGs from data/mascots/src/{elfie-day,elfie-night,bunny-day,bunny-night}.png
      using border BFS flood-fill magenta (#FF00FF) chroma-keying, median grid sampling, and palette quantization.
 
@@ -16,92 +16,6 @@ import json
 from collections import Counter, deque
 from pathlib import Path
 from PIL import Image, ImageDraw
-
-# ==============================================================================
-# BUNNY (42x30) — snow-white chibi bunny harmonized with cobalt/ice-blue theme
-# ==============================================================================
-BUNNY_PALETTE = {
-    "K": "#142660",  # dark-navy outline & eye
-    "W": "#FFFFFF",  # snow-white fur & eye glint
-    "L": "#DCEEFF",  # pale ice-blue fur shading
-    "S": "#A8CCF8",  # deeper ice-blue shadow
-    "P": "#FF9EC0",  # inner ear & rosy blush pink
-    "p": "#FFD4E5",  # soft highlight pink
-    "B": "#4E6FFF",  # cobalt blue ear ribbon / nightcap
-    "b": "#2E47B5",  # cobalt shadow
-    "C": "#7FDBFF",  # cyan sparkle
-    "c": "#34A8FF",  # deep cyan sparkle
-    "Z": "#96A0BE",  # sleep Z
-    "z": "#606A8C",  # sleep z
-}
-
-# 42 cols x 30 rows — plump chibi snow bunny with tall tapered ears, tiny cobalt ear ribbon, fluffy tail
-BUNNY_IDLE_BASE = [
-    "..........................................",  # 00
-    "..........................................",  # 01
-    "..........................................",  # 02
-    "..........................................",  # 03
-    "..........................................",  # 04
-    ".................KK....KK.................",  # 05
-    "................KWWK..KWWK................",  # 06
-    "................KWpK..KWpK................",  # 07
-    "................KWPWK.KWPWK...............",  # 08
-    "................KWPWK.KWPWK...............",  # 09
-    "................KWPWK.KWPWK...............",  # 10
-    ".................KWWKKBBWWK...............",  # 11
-    "..............KKKKWWKKbBKWK...............",  # 12
-    "............KKWWWWWWWWKKWWKK..............",  # 13
-    "...........KWWWWWWWWWWWWWWWWK.............",  # 14
-    "..........KWWWWWWWWWWWWWWWWWWK............",  # 15
-    "..........KWWWKWWWWWWWKWWWWWWWK...........",  # 16
-    "..........KWWWKWWWWWWWKWWWWWWWK...........",  # 17
-    "..........KWWPWWWKWWWPWWWWWWWWLK..........",  # 18
-    "...........KWWWWWWWWWWWWWWWWWWLLK.........",  # 19
-    "..........KWWWWWWWWWWWWWWWWWWWLLKKK.......",  # 20
-    ".........KWWWWWWWWWWWWWWWWWWWWWLKWWK......",  # 21
-    "........KWWWWWWWWWWWWWWWWWWWWWWLKWWWK.....",  # 22
-    "........KWWLWWWWWWWWWWWWWWWWWWWLKWWWK.....",  # 23
-    "........KLWWWWWWWWWWWWWWWWWWWWLLKWWK......",  # 24
-    "........KLLWWWWWWWWWWWWWWWWWWLLKKKK.......",  # 25
-    ".........KLLLWWWWWWWWWWWWWWWLLLK..........",  # 26
-    "..........KKLLLWWWWWWWWLLLLLSSK...........",  # 27
-    "............KKKKKK..KKKKKKKKKK............",  # 28
-    "..........................................",  # 29
-]
-
-# Curled cozy sleeping bunny loaf with tucked-back bunny ears + little starry cobalt nightcap
-BUNNY_SLEEP_BASE = [
-    "..........................................",  # 00
-    "..........................................",  # 01
-    "..........................................",  # 02
-    "..........................................",  # 03
-    "..........................................",  # 04
-    "..........................................",  # 05
-    "..........................................",  # 06
-    "..........................................",  # 07
-    "..........................................",  # 08
-    "..........................................",  # 09
-    "..........................................",  # 10
-    "..........................................",  # 11
-    "...............KKKKK......................",  # 12
-    ".............KKBBBBBKK....................",  # 13
-    "............KBBWBBBBBBKK..................",  # 14
-    "...........KBBBBBBBWBBBBK..KK.............",  # 15
-    "..........KWWWWWWWWWWWWWWKKWWK............",  # 16
-    ".........KWWWWWWWWWWWWWWWWKWWK............",  # 17
-    "........KKWWWWWWWWWWKKKKKKKWWK............",  # 18
-    ".......KWWWWWWWWWWWWKWWPPWWKK.............",  # 19
-    ".......KWWWWWWWWWWWWWKKWWWWWWKK...........",  # 20
-    ".......KWWKKKWWWWKKKWWWKKKKKKKKK..........",  # 21
-    ".......KWWPWWWWWWWWPWWWWWWWWWWLLK.........",  # 22
-    ".......KLWWWWWWWWWWWWWWWWWWWWWWLLKKK......",  # 23
-    ".......KLLWWWWWWWWWWWWWWWWWWWWWLLKWWWK....",  # 24
-    "........KLLLWWWWWWWWWWWWWWWWWWLLLKWWWK....",  # 25
-    ".........KLLLLWWWWWWWWWWWWWWWLLLLKWWK.....",  # 26
-    "..........KKLLLLLWWWWWWWLLLLLLSSKKKK......",  # 27
-    "............KKKKKKKKKKKKKKKKKKKKK.........",  # 28
-    "..........................................",  # 29
-]
 
 # ==============================================================================
 # ELFIE (69x66) — Elfaria Albis Serfort from Wistoria: Wand and Sword
@@ -346,114 +260,6 @@ def shift_whole(grid: list[list[str]], dx: int = 0, dy: int = 0) -> list[list[st
                 if 0 <= nx < w and 0 <= ny < h:
                     out[ny][nx] = ch
     return out
-
-
-# ==============================================================================
-# BUNNY ANIMATIONS
-# ==============================================================================
-def build_bunny() -> dict:
-    base = norm_grid(BUNNY_IDLE_BASE, 42, 30)
-    sleep_base = norm_grid(BUNNY_SLEEP_BASE, 42, 30)
-
-    def blink_frame(g: list[list[str]]) -> list[list[str]]:
-        f = clone(g)
-        # Eyes at rows 16..17, cols 14 and 22
-        for col in (14, 22):
-            f[16][col] = "W"
-            f[17][col] = "K"
-            if col - 1 >= 0 and f[17][col - 1] == "W":
-                f[17][col - 1] = "K"
-        return f
-
-    def ear_twitch_frame(g: list[list[str]]) -> list[list[str]]:
-        f = clone(g)
-        # Nudge right ear tip (rows 5..10, cols 22..27) right by 1px and down by 1px
-        saved = [[g[y][x] for x in range(22, 28)] for y in range(5, 11)]
-        for y in range(5, 11):
-            for x in range(22, 28):
-                f[y][x] = "."
-        for dy, row in enumerate(saved):
-            for dx, ch in enumerate(row):
-                if ch != ".":
-                    ny, nx = 5 + dy + 1, 22 + dx + 1
-                    if ny < 12 and nx < 42:
-                        f[ny][nx] = ch
-        return f
-
-    def breath_frame(g: list[list[str]]) -> list[list[str]]:
-        f = clone(g)
-        for y in range(21, 5, -1):
-            for x in range(42):
-                if y == 6:
-                    f[y][x] = "."
-                elif y <= 20:
-                    f[y][x] = g[y - 1][x]
-        return f
-
-    idle = [
-        {"dur": 900, "rows": to_rows(base)},
-        {"dur": 90, "rows": to_rows(blink_frame(base))},
-        {"dur": 120, "rows": to_rows(base)},
-        {"dur": 750, "rows": to_rows(base)},
-        {"dur": 140, "rows": to_rows(ear_twitch_frame(base))},
-        {"dur": 160, "rows": to_rows(ear_twitch_frame(base))},
-        {"dur": 140, "rows": to_rows(base)},
-        {"dur": 260, "rows": to_rows(breath_frame(base))},
-        {"dur": 420, "rows": to_rows(base)},
-    ]
-
-    crouch = breath_frame(base)
-    hop2 = shift_whole(base, 0, -2)
-    hop4 = shift_whole(base, 0, -4)
-    hop4_sp = clone(hop4)
-    draw_sparkle(hop4_sp, 7, 7, 1)
-    draw_sparkle(hop4_sp, 33, 9, 0)
-    hop2_sp = clone(hop2)
-    draw_sparkle(hop2_sp, 7, 7, 3)
-
-    idle_hop = [
-        {"dur": 520, "rows": to_rows(base)},
-        {"dur": 130, "rows": to_rows(crouch)},
-        {"dur": 110, "rows": to_rows(hop2)},
-        {"dur": 140, "rows": to_rows(hop4)},
-        {"dur": 170, "rows": to_rows(hop4_sp)},
-        {"dur": 130, "rows": to_rows(hop2_sp)},
-        {"dur": 120, "rows": to_rows(crouch)},
-        {"dur": 140, "rows": to_rows(base)},
-        {"dur": 100, "rows": to_rows(blink_frame(base))},
-        {"dur": 680, "rows": to_rows(base)},
-    ]
-
-    sleep_up = clone(sleep_base)
-    for y in range(11, 24):
-        for x in range(42):
-            sleep_up[y][x] = sleep_base[y + 1][x] if y + 1 < 25 else sleep_base[y][x]
-
-    sleeping = []
-    z_steps = [
-        (sleep_base, [(29, 9, False, "z")]),
-        (sleep_base, [(30, 7, False, "Z")]),
-        (sleep_up, [(31, 5, True, "Z"), (27, 10, False, "z")]),
-        (sleep_up, [(32, 3, True, "Z"), (28, 8, False, "Z")]),
-        (sleep_base, [(33, 2, True, "z"), (29, 6, True, "Z")]),
-        (sleep_base, [(30, 4, True, "z")]),
-    ]
-    for g, zs in z_steps:
-        f = clone(g)
-        for zx, zy, big, ch in zs:
-            draw_z(f, zx, zy, big, ch)
-        sleeping.append({"dur": 320, "rows": to_rows(f)})
-
-    return {
-        "source": "scripts/make-mascots.py (hand-crafted snow bunny)",
-        "size": [42, 30],
-        "palette": BUNNY_PALETTE,
-        "animations": {
-            "idle": idle,
-            "idle-hop": idle_hop,
-            "sleeping": sleeping,
-        },
-    }
 
 
 # ==============================================================================
@@ -899,7 +705,7 @@ def render_checks(root: Path, bunny: dict, elfie: dict) -> None:
         ("Elfaria Day", elfie["palette"], elfie["animations"]["idle"][0]["rows"], 2),
         ("Elfaria Night", elfie["palette"], elfie["animations"]["sleeping"][2]["rows"], 2),
         ("Bunny Day", bunny["palette"], bunny["animations"]["idle"][0]["rows"], 7),
-        ("Bunny Night", bunny["palette"], bunny["animations"]["sleeping"][2]["rows"], 7),
+        ("Bunny Night", bunny["palette"], bunny["animations"]["sleeping"][0]["rows"], 7),
     ]
 
     cell_w, cell_h = 300, 320
@@ -924,9 +730,9 @@ def render_checks(root: Path, bunny: dict, elfie: dict) -> None:
         ("Elfaria glint", elfie["palette"], elfie["animations"]["idle"][2]["rows"], 2),
         ("Elfaria blink", elfie["palette"], elfie["animations"]["idle"][5]["rows"], 2),
         ("Elfaria sleep", elfie["palette"], elfie["animations"]["sleeping"][3]["rows"], 2),
-        ("Bunny ear", bunny["palette"], bunny["animations"]["idle"][4]["rows"], 6),
-        ("Bunny hop apex", bunny["palette"], bunny["animations"]["idle-hop"][4]["rows"], 6),
-        ("Bunny sleep", bunny["palette"], bunny["animations"]["sleeping"][3]["rows"], 6),
+        ("Bunny ear", bunny["palette"], bunny["animations"]["idle"][1 % len(bunny["animations"]["idle"])]["rows"], 6),
+        ("Bunny hop apex", bunny["palette"], bunny["animations"]["idle-hop"][0]["rows"], 6),
+        ("Bunny sleep", bunny["palette"], bunny["animations"]["sleeping"][0]["rows"], 6),
     ]
     fw, fh = 250, 300
     film = Image.new("RGB", (len(strip_items) * fw, fh), "#0d1117")
@@ -963,7 +769,7 @@ def main() -> None:
             },
         }
     else:
-        bunny = build_bunny()
+        bunny = json.loads((root / "data/mascots/bunny.json").read_text(encoding="utf-8"))
 
     has_day = (src / "elfie-day.jpg").exists() or (src / "elfie-day.png").exists()
     has_night = (src / "elfie-night.png").exists() or (src / "elfie-night.jpg").exists()

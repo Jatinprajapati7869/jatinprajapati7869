@@ -292,35 +292,14 @@ function hero(t, mode) {
     '.rp,.tw,.fall,.sway,.st,.ha,.sh,.ry,.cl,.dr,.in,.dot,.hz,.gl,.gw,.cn,.bo,.bb,.bd,.fp');
 
   // Below the horizon.
-  const mottoSize = narrow ? 23 : 27;
+  const mottoSize = narrow ? 21 : 23;
   // Under a photograph, a wide strip keeps its words in the empty sky on the left instead.
   const aloft = P && !narrow;
   const mottoY = aloft ? 62 : horizon + (narrow ? 48 : 50);
-  const mottoW = typeWidth(cfg.motto.text, { size: mottoSize, font: 'italic' });
-  const starCount = thousands(stats.ownStars);
-  const below = aloft
-    ? [
-      lately.zh ? sys(1, mottoY + 31, esc(lately.zh), { size: 14.5, fill: t.muted, family: KAI }) : '',
-      lately.en ? sys(1, mottoY + 51, esc(lately.en), { size: 12.5, fill: t.muted, italic: true }) : '',
-      starIcon(t, 0, mottoY + 73, 17, 'class="tw"'),
-      set(24, mottoY + 88, starCount, { size: 24, fill: t.text }),
-      sys(32 + typeWidth(starCount, { size: 24 }), mottoY + 88, esc(cfg.stars.caption), { size: 12.5, fill: t.muted, italic: true }),
-    ]
-    : narrow
-    ? [
-      starIcon(t, pad, mottoY + 22, 17, 'class="tw"'),
-      set(pad + 24, mottoY + 37, starCount, { size: 24, fill: t.text }),
-      sys(pad + 32 + typeWidth(starCount, { size: 24 }), mottoY + 37, esc(cfg.stars.caption), { size: 12.5, fill: t.muted, italic: true }),
-      lately.zh ? sys(pad, mottoY + 66, esc(lately.zh), { size: 14, fill: t.muted, family: KAI }) : '',
-      lately.en ? sys(pad, mottoY + 85, esc(lately.en), { size: 12, fill: t.muted, italic: true }) : '',
-    ]
-    : [
-      lately.zh ? sys(1, horizon + 82, esc(lately.zh), { size: 14.5, fill: t.muted, family: KAI }) : '',
-      lately.en ? sys(1, horizon + 102, esc(lately.en), { size: 12.5, fill: t.muted, italic: true }) : '',
-      set(W - 30, horizon + 96, starCount, { size: 36, fill: t.text, anchor: 'end' }),
-      starIcon(t, W - 23, horizon + 71, 22, 'class="tw"'),
-      sys(W, horizon + 117, esc(cfg.stars.caption), { size: 12.5, fill: t.muted, italic: true, anchor: 'end' }),
-    ];
+  const below = [
+    sys(pad, mottoY + 32, esc(lately.en), { size: 16, fill: t.sub }),
+    sys(pad, mottoY + 56, esc(lately.zh), { size: 14, fill: t.muted, family: KAI }),
+  ];
 
   const body = [
     `<style>${girl.css}${whale.css}${css}</style>`,
@@ -347,15 +326,10 @@ function hero(t, mode) {
     enter(1.1, ripples(t, whaleX + whaleW / 2, horizon + 9, g.whaleRipples) +
       ripples(t, girlX + girlW / 2, horizon + 9, g.girlRipples) +
       dayNight(mode, ripples(t, sunX, horizon + 9, g.sunRipples), ripples(t, g.moon[0], horizon + 9, g.moonRipples))),
-    enter(1.2, set(pad, mottoY, cfg.motto.text, { size: mottoSize, font: 'italic', fill: t.text }) +
-      // a small diamond sets the motto apart from its reading
-      (cfg.motto.zh
-        ? `<path class="tw" transform="translate(${r1(pad + mottoW + 13)} ${mottoY - mottoSize * 0.27}) rotate(45)" d="M-2.2 -2.2h4.4v4.4h-4.4z" fill="${t.accent}"/>` +
-          set(pad + mottoW + 26, mottoY, cfg.motto.zh, { size: narrow ? 16 : 18, font: 'kai', fill: t.sub })
-        : '')),
+    enter(1.2, set(pad, mottoY, cfg.motto.text, { size: mottoSize, font: 'italic', fill: t.text })),
     enter(1.5, below.join('')),
   ];
-  return svg(t, W, horizon + (narrow ? 148 : aloft ? 46 : 130), `${cfg.name} — ${cfg.taglineZh} ${cfg.motto.text} ${starCount} ${cfg.stars.caption}`, body.join(''));
+  return svg(t, W, horizon + (narrow ? 122 : aloft ? 46 : 130), `${cfg.name} · ${cfg.taglineZh} ${cfg.motto.text}`, body.join(''));
 }
 
 // ---------- section title ----------
@@ -395,7 +369,7 @@ function label(t, mode, zh, en, deco) {
 // Embedded (an SVG shown as an image can't load anything from outside itself), and never cropped:
 // the rows the config names are justified like a contact sheet. Every photograph keeps its own
 // proportions, the ones in a row share a height, and each row runs the full width.
-const embed = async (file) => `data:image/jpeg;base64,${(await readFile(new URL(`data/photos/${file}`, root))).toString('base64')}`;
+const embed = async (file) => `data:image/${file.endsWith('.webp') ? 'webp' : 'jpeg'};base64,${(await readFile(new URL(`data/photos/${file}`, root))).toString('base64')}`;
 const photoData = await Promise.all((cfg.photos?.items ?? []).map(async (p) => ({ ...p, uri: await embed(p.file) })));
 const portraitData = cfg.portrait ? { ...cfg.portrait, uri: await embed(cfg.portrait.file) } : null;
 // Brush strokes for the portrait's arrival, made from the photograph by tools/portrait-strokes.mjs
@@ -412,10 +386,10 @@ function portrait(t, mode) {
   // the frame's box; the photograph sits inside it by `mat` on every side
   const frameW = narrow ? W - pad * 2 : 500, frameX = W - pad - frameW;
   const picW = frameW - mat * 2, picH = (picW * p.h) / p.w, frameH = picH + mat * 2;
-  const frameY = narrow ? 162 : 16;
-  const [nameY, nameSize] = narrow ? [58, 54] : [Math.round(frameY + frameH / 2 - 14), 78];
+  const frameY = narrow ? 174 : 16;
+  const [nameY, nameSize] = narrow ? [56, 46] : [90, 48];
   const nameW = typeWidth(cfg.name, { size: nameSize, font: 'italic' });
-  const lines = narrow ? { zh: [38, 18.5, 1], en: [61, 14.5], site: [84, 14.5] } : { zh: [56, 20.5, 1.5], en: [83, 17], site: [110, 17] };
+  const lines = { en: [43, 16], zh: [70, 15, 0.5], site: [97, 16] };
   const pic = `x="${r1(frameX + mat)}" y="${r1(frameY + mat)}" width="${r1(picW)}" height="${r1(picH)}"`;
   const capY = Math.round(frameY + frameH) + (narrow ? 19 : 21);
   const midX = frameX + frameW / 2, midY = frameY + frameH / 2;
@@ -484,8 +458,8 @@ function portrait(t, mode) {
     enter(0, set(pad, nameY, cfg.name, { size: nameSize, font: 'italic', fill: t.text }) +
       `<g class="dot">${set(pad + nameW + 1, nameY, '.', { size: nameSize, fill: t.accent })}</g>`),
     `<path class="dr" pathLength="1" d="M${pad} ${nameY + (narrow ? 13 : 17)}c${r1(nameW * 0.19)} -7 ${r1(nameW * 0.38)} 5 ${r1(nameW * 0.58)} -2s${r1(nameW * 0.28)} -5 ${r1(nameW * 0.44)} 1" fill="none" stroke="${t.accent}" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.7"/>`,
-    enter(0.3, set(pad + 1, nameY + lines.zh[0], cfg.taglineZh, { size: lines.zh[1], font: 'kai', fill: t.text, spacing: lines.zh[2] })),
-    enter(0.5, set(pad + 1, nameY + lines.en[0], cfg.taglineEn, { size: lines.en[1], font: 'italic', fill: t.muted })),
+    enter(0.5, set(pad + 1, nameY + lines.zh[0], cfg.taglineZh, { size: lines.zh[1], font: 'kai', fill: t.text, spacing: lines.zh[2] })),
+    enter(0.3, set(pad + 1, nameY + lines.en[0], cfg.taglineEn, { size: lines.en[1], font: 'italic', fill: t.muted })),
     site ? enter(0.65, set(pad + 1, nameY + lines.site[0], site, { size: lines.site[1], font: 'italic', fill: t.accent }) +
       `<path transform="translate(${r1(pad + 1 + typeWidth(site, { size: lines.site[1], font: 'italic' }) + 6)} ${nameY + lines.site[0] - 2})" d="M0 0L6 -6M1.6 -6H6V-1.6" fill="none" stroke="${t.accent}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`) : '',
     `<clipPath id="pc"><rect ${pic} rx="2"/></clipPath>` +
@@ -497,7 +471,7 @@ function portrait(t, mode) {
     p.caption ? enter(1.4, set(W - pad, capY, p.caption, { size: narrow ? 12 : 13, font: 'italic', fill: t.muted, anchor: 'end' })) : '',
   ];
   const height = Math.max(capY + 10, narrow ? 0 : nameY + lines.site[0] + 16);
-  return svg(t, W, height, `${cfg.name} — ${cfg.taglineZh} ${cfg.taglineEn}${site ? ` ${site}` : ''}`, body.join(''));
+  return svg(t, W, height, `${cfg.name} · ${cfg.taglineEn} ${cfg.taglineZh}${site ? ` ${site}` : ''}`, body.join(''));
 }
 
 function photos(t, mode) {
@@ -526,7 +500,7 @@ function photos(t, mode) {
     `<style>${motion(ENTER, '.in')}</style>`,
     ...frames,
     // the way to the rest: at the end of the caption's line when wide, on a line of its own when narrow
-    enter(0.6, set(pad, capY, cfg.photos.caption, { size: narrow ? 13.5 : 15, font: 'kai', fill: t.sub, spacing: 1 }) +
+    enter(0.6, set(pad, capY, cfg.photos.caption, { size: narrow ? 13.5 : 15, font: 'italic', fill: t.sub, spacing: 0.4 }) +
       (cfg.photos.more
         ? set(W - pad - 12, moreY, cfg.photos.more, { size: moreSize, font: 'italic', fill: t.accent, anchor: 'end' }) +
           `<path transform="translate(${W - pad - 7} ${moreY - 2})" d="M0 0L6 -6M1.6 -6H6V-1.6" fill="none" stroke="${t.accent}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`
@@ -542,51 +516,26 @@ const NUMERALS = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 function work(t, mode, item, index) {
   const narrow = mode === 'narrow';
   const W = narrow ? 420 : 900, pad = narrow ? 10 : 0;
-  const [owner, name] = item.repo.split('/');
+  const [owner, repoName] = item.repo.split('/');
+  const name = item.name || repoName;
   const mine = isMine(item.repo);
-  const info = stats.repos?.[item.repo] || {};
-  const prs = stats.prs?.[item.repo] ?? 0;
-  const role = cfg.roles[mine ? 'author' : 'contributor'];
   const left = pad + (narrow ? 28 : 46), titleY = narrow ? 28 : 32;
-  const nameSize = narrow ? 21 : 24, ownerSize = narrow ? 14.5 : 17.5, starSize = narrow ? 15.5 : 17;
-  const prefix = mine ? '' : `${owner} / `;
-  const prefixW = prefix ? typeWidth(prefix, { size: ownerSize, font: 'italic' }) : 0;
-  const stars = info.stars === undefined ? '' : compact(info.stars);
-  const starsRight = W - pad - (narrow ? 19 : 24);
-  const leaderFrom = left + prefixW + typeWidth(name, { size: nameSize }) + 14;
-  const leaderTo = starsRight - typeWidth(stars, { size: starSize }) - 12;
-  const css = motion('@keyframes ld{to{stroke-dashoffset:-8.1}}.ld{animation:ld 2.6s linear infinite}' + twinkle(0.45) + ENTER, '.ld,.tw,.in');
-  // Rows arrive one after another, each a beat behind the one above.
-  const arrive = (parts) => `<style>${css}</style>${enter(r1(0.1 + index * 0.09), parts.join(''))}`;
-  const head = [
-    set(pad, titleY, `${NUMERALS[index] || index + 1}.`, { size: narrow ? 16 : 18.5, font: 'italic', fill: t.accent }),
-    prefix ? set(left, titleY, prefix, { size: ownerSize, font: 'italic', fill: t.muted }) : '',
-    set(left + prefixW, titleY, name, { size: nameSize, fill: t.text }),
-    leaderTo - leaderFrom > 20
-      ? `<line class="ld" x1="${r1(leaderFrom)}" y1="${titleY - 6}" x2="${r1(leaderTo)}" y2="${titleY - 6}" stroke="${t.muted}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 8" opacity="0.7"/>`
-      : '',
-    stars ? set(starsRight, titleY, stars, { size: starSize, fill: t.sub, anchor: 'end' }) : '',
-    stars ? starIcon(t, starsRight + 5, titleY - (narrow ? 12.5 : 14), narrow ? 13.5 : 15, `class="tw" style="animation-delay:${-index * 0.7}s"`) : '',
-  ];
-  const title = `${item.repo}: ${item.en || item.zh || ''}`;
-  if (narrow) {
-    const lines = wrap(item.zh || item.en || '', 14.5, W - left - pad, 2);
-    const body = [
-      ...head,
-      ...lines.map((line, i) => sys(left, 52 + i * 21, esc(line), { size: 14.5, fill: t.sub, family: KAI })),
-      sys(left, 52 + lines.length * 21 + 1, esc(role.zh.replace('{n}', prs)), { size: 12.5, fill: t.muted, family: KAI }),
-    ];
-    return svg(t, W, 52 + lines.length * 21 + 22, title, arrive(body));
-  }
-  const roleW = 150;
+  const nameSize = narrow ? 21 : 24;
+  const heading = mine ? name : `${owner} / ${name}`;
   const body = [
-    ...head,
-    sys(left, 61, esc(fit(item.zh || '', 16, W - left - roleW)), { size: 16, fill: t.sub, family: KAI }),
-    sys(left, 83, esc(fit(item.en || '', 13, W - left - roleW)), { size: 13, fill: t.muted, italic: true }),
-    sys(W, 61, esc(role.zh.replace('{n}', prs)), { size: 14, fill: t.muted, family: KAI, anchor: 'end' }),
-    sys(W, 83, esc(role.en.replace('{n}', prs)), { size: 13, fill: t.muted, italic: true, anchor: 'end' }),
+    set(pad, titleY, `${NUMERALS[index] || index + 1}.`, { size: 17, font: 'italic', fill: t.accent }),
+    set(left, titleY, heading, { size: nameSize, fill: t.text }),
   ];
-  return svg(t, W, 108, title, arrive(body));
+  let y = titleY + 27;
+  for (const [text, size, color, family] of [[item.en, 16, t.sub, SERIF], [item.zh, 14, t.muted, KAI]]) {
+    for (const line of wrap(text, size, W - left - pad - 18, 6)) {
+      body.push(sys(left, y, esc(line), { size, fill: color, family }));
+      y += 22;
+    }
+    y += 4;
+  }
+  const css = motion(ENTER, '.in');
+  return svg(t, W, y, `${heading} · ${item.en}`, `<style>${css}</style>` + enter(0.1 + index * 0.1, body.join('')));
 }
 
 // ---------- the past year as a sea ----------
@@ -739,7 +688,7 @@ function footer(t, mode) {
     '.rp,.fr,.fin,.fd,.sl,.bl,.sm,.sg,.tw,.in');
   // Moss flowers, small as grains of rice, either side of the line that names them.
   const quoteSize = narrow ? 16.5 : 18;
-  const quoteW = typeWidth(cfg.footer.quote, { size: quoteSize, font: 'kai', spacing: 2 });
+  const quoteW = typeWidth(cfg.footer.quote, { size: quoteSize, font: 'italic', spacing: 0.5 });
   const blossom = (x, y, r, delay) => `<g class="bl" style="animation-delay:${-delay}s">` +
     [0, 1, 2, 3, 4].map((p) => `<circle cx="${r1(x + r * 0.62 * Math.sin((p * 2 * Math.PI) / 5))}" cy="${r1(y - r * 0.62 * Math.cos((p * 2 * Math.PI) / 5))}" r="${r1(r * 0.44)}" fill="${t.accent}" opacity="0.5"/>`).join('') +
     `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r * 0.3)}" fill="#f2c14e"/></g>`;
@@ -760,7 +709,7 @@ function footer(t, mode) {
     mark.svg,
     ripples(t, W / 2, top + h + 5, [46, 26, 12]),
     flowers,
-    set(W / 2, quoteY, cfg.footer.quote, { size: quoteSize, font: 'kai', fill: t.sub, anchor: 'middle', spacing: 2 }),
+    set(W / 2, quoteY, cfg.footer.quote, { size: quoteSize, font: 'italic', fill: t.sub, anchor: 'middle', spacing: 0.5 }),
     seal,
     `<g class="fd" fill="${t.text}" fill-rule="nonzero" transform="translate(${r1(signX)} ${r1(signY)}) scale(${Math.round(k * 1e4) / 1e4})">` +
       signature.frames.map((frame, i) => `<path class="fr" style="animation-name:f${i}" d="${frame.d}"/>`).join('') +
@@ -773,7 +722,7 @@ function footer(t, mode) {
       `<mask id="edge" maskUnits="userSpaceOnUse" x="0" y="${bandY}" width="${W}" height="${bandH}"><rect x="0" y="${bandY}" width="${W}" height="${bandH}" fill="url(#fade)"/></mask></defs>`,
     enter(0.4, `<g mask="url(#edge)"><svg x="0" y="${bandY}" width="${W}" height="${bandH}" viewBox="${viewX} ${r1(300 - viewH)} ${viewW} ${r1(viewH)}" preserveAspectRatio="none">${dayNight(mode, ridge(false), ridge(true))}</svg></g>`),
   ];
-  return svg(t, W, bandY + bandH, `${cfg.footer.quote} — ${cfg.name}`, body.join(''));
+  return svg(t, W, bandY + bandH, `${cfg.footer.quote} · ${cfg.name}`, body.join(''));
 }
 
 // ---------- the "also" line ----------
@@ -810,8 +759,10 @@ if (portraitData) await emit('portrait', portrait);
 await emit('hero', hero);
 await emit('label-works', (t, mode) => label(t, mode, cfg.labels.works.zh, cfg.labels.works.en, 'lily'));
 for (const [i, item] of cfg.works.entries()) await emit(`work-${slug(item.repo)}`, (t, mode) => work(t, mode, item, i));
-await emit('label-year', (t, mode) => label(t, mode, cfg.labels.year.zh, cfg.labels.year.en, 'blossom'));
-await emit('year', year);
+if (cfg.showYear) {
+  await emit('label-year', (t, mode) => label(t, mode, cfg.labels.year.zh, cfg.labels.year.en, 'blossom'));
+  await emit('year', year);
+}
 if (photoData.length) {
   await emit('label-photos', (t, mode) => label(t, mode, cfg.labels.photos.zh, cfg.labels.photos.en));
   await emit('photos', photos);
@@ -832,6 +783,10 @@ await emit('chip--merged', (t) => chip(t, cfg.labels.merged), themed);
 // (the digest in the README's second line records which images it was pinned for).
 const readmePath = new URL('README.md', root);
 const before = await readFile(readmePath, 'utf8').catch(() => '');
+const featureSource = await readFile(new URL('data/feature.md', root), 'utf8');
+for (const [, path] of featureSource.matchAll(/src="(data\/tsuzuri\/[\w.-]+)"/g)) {
+  seen.update(path).update(await readFile(new URL(path, root)));
+}
 const digest = seen.digest('hex').slice(0, 16);
 let ref = (before.match(/\/([0-9a-f]{40})\/assets\//) || [])[1] || 'main';
 let pinnedFor = (before.match(/<!-- images: ([0-9a-f]+) -->/) || [])[1] || '';
@@ -839,7 +794,9 @@ if (pinOnly && pinnedFor !== digest) {
   ref = execSync('git rev-parse HEAD', { cwd: fileURLToPath(root), encoding: 'utf8' }).trim();
   pinnedFor = digest;
 }
-const RAW = `https://raw.githubusercontent.com/${cfg.user}/${cfg.user}/${ref}/assets`;
+const rawRoot = `https://raw.githubusercontent.com/${cfg.user}/${cfg.user}/${ref}`;
+const RAW = `${rawRoot}/assets`;
+const feature = featureSource.replaceAll('src="data/tsuzuri/', `src="${rawRoot}/data/tsuzuri/`);
 const GH = 'https://github.com';
 // Narrow screens get the adaptive file; otherwise GitHub picks dark or light. The width rule must
 // come first and must not mention the colour scheme (see the note at the top of this file).
@@ -856,25 +813,35 @@ const also = cfg.more?.length
   ? [chipPic('chip--more', cfg.labels.more), ...cfg.more.map((repo) => link(`${GH}/${repo}`, chipPic(`chip-${slug(repo)}`, repo.split('/')[1]))), link(mergedAll, chipPic('chip--merged', cfg.labels.merged))].join('\n  ')
   : link(mergedAll, chipPic('chip--merged', cfg.labels.merged));
 
-const readme = `<!-- Generated by scripts/render.mjs from data/config.json. Edit the config, not this file. -->
+const readme = `<!-- Generated by scripts/render.mjs from data/config.json and data/feature.md. -->
 <!-- images: ${pinnedFor} -->
 
 <p>
-  ${portraitData ? `${home(pic('portrait', `${cfg.name} — ${portraitData.alt || cfg.taglineEn}`))}\n  ` : ''}${home(pic('hero', `${cfg.name} — ${cfg.taglineZh} ${cfg.taglineEn} ${cfg.motto.text}${cfg.site ? ` ${cfg.site.label}` : ''}`))}
+  ${portraitData ? `${home(pic('portrait', `${cfg.name} · ${cfg.taglineEn} · ${cfg.taglineZh}`))}\n  ` : ''}${home(pic('hero', `${cfg.motto.text} ${lately.en}${cfg.site ? ` ${cfg.site.label}` : ''}`))}
 </p>
+
+Outside of Tsuzuri, I experiment with AI, work on smaller projects and occasionally take photographs.
+
+[Website](${cfg.site.url}) · [X](https://x.com/astrajqogi) · [LinkedIn](https://www.linkedin.com/in/jatinprajapati7869/)
 
 <p>
   ${pic('label-works', `${cfg.labels.works.zh} · ${cfg.labels.works.en}`)}
+</p>
+
+${feature}
+#### Other projects
+
+<p>
 ${cfg.works.map((p) => `  ${link(`${GH}/${p.repo}`, pic(`work-${slug(p.repo)}`, `${p.repo}: ${p.en || p.zh || ''}`))}`).join('\n')}
 </p>
+${cfg.showYear ? `<p>${pic('label-year', cfg.labels.year.en)} ${pic('year', fill(cfg.year.en))}</p>` : ''}
 ${also ? `\n<p>\n  ${also}\n</p>\n` : ''}
 <p>
-  ${pic('label-year', `${cfg.labels.year.zh} · ${cfg.labels.year.en}`)}
-  ${pic('year', fill(cfg.year.en))}
+  ${home(esc(cfg.motto.zh + ' · ' + cfg.motto.translation))}
 </p>
 ${photoData.length ? `\n<p>\n  ${pic('label-photos', `${cfg.labels.photos.zh} · ${cfg.labels.photos.en}`)}\n  ${link(cfg.photos.url || cfg.site?.url, pic('photos', photoData.map((p) => p.alt).filter(Boolean).join(' · ') || cfg.photos.caption))}\n</p>\n` : ''}
 <p>
-  ${home(pic('footer', `${cfg.footer.quote} — ${cfg.name}`))}
+  ${home(pic('footer', `${cfg.footer.quote} · ${cfg.name}`))}
 </p>
 `;
 await writeFile(readmePath, readme);

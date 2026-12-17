@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - "data/config.json"
+      - "data/feature.md"
+      - "data/mascots/**"
+      - "data/photos/**"
       - "data/signature.json"
       - "scripts/**"
       - "package.json"

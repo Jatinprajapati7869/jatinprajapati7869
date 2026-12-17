@@ -1,12 +1,13 @@
 {
   "user": "Jatinprajapati7869",
-  "name": "Jatin",
+  "name": "Jatin Prajapati",
   "timezone": "Asia/Kolkata",
-  "taglineZh": "学びながら、小さなものをつくる人。",
-  "taglineEn": "Learning as I go, building small things with care.",
+  "taglineZh": "AI で何かをしようとしている、普通の人。",
+  "taglineEn": "An ordinary person trying to do something with AI.",
   "motto": {
-    "text": "Ancora imparo.",
-    "zh": "今も、学び続けている。"
+    "text": "I tend to build things I wish existed.",
+    "zh": "日々是好日",
+    "translation": "Every day is a good day."
   },
   "site": {
     "url": "https://jatinprajapati.xyz",
@@ -16,22 +17,17 @@
     "file": "portrait.jpg",
     "w": 1024,
     "h": 437,
-    "alt": "Jatin portrait",
-    "caption": "the author, at dusk"
+    "alt": "Jatin Prajapati at dusk",
+    "caption": "I’m Jatin."
   },
   "now": {
-    "zh": "",
-    "en": "",
-    "autoZh": "最近は {repo} を触っています。",
-    "autoEn": "Lately: working on {repo}."
-  },
-  "stars": {
-    "caption": "stars on GitHub"
+    "en": "Most of my time lately goes into Tsuzuri.",
+    "zh": "最近は主に Tsuzuri を作っています。"
   },
   "labels": {
     "works": {
       "zh": "つくったもの",
-      "en": "some of my work"
+      "en": "Projects"
     },
     "year": {
       "zh": "この一年",
@@ -40,8 +36,8 @@
     "more": "ほかにも",
     "merged": "all merged PRs",
     "photos": {
-      "zh": "切り取った時間",
-      "en": "time, held still"
+      "zh": "写真",
+      "en": "Photography"
     }
   },
   "roles": {
@@ -60,8 +56,8 @@
   },
   "milestone": "{name} 公開",
   "footer": {
-    "quote": "千里の道も一歩から。",
-    "caption": "OPEN SOURCE © {year}",
+    "quote": "There’s still so much I don’t know.",
+    "caption": "Jatin Prajapati © {year}",
     "seal": ""
   },
   "mascots": {
@@ -87,20 +83,42 @@
   "works": [
     {
       "repo": "Jatinprajapati7869/wordtide",
-      "zh": "いつもの英語記事を読みながら語彙を増やす拡張機能。6言語対応、完全オフライン。",
-      "en": "Learn a language while you browse: swaps words on English pages into your target language, offline."
+      "zh": "いつもの読書の中で単語を練習できるブラウザ拡張機能です。",
+      "en": "WordTide is a browser extension I built to make vocabulary practice part of everyday reading.",
+      "name": "WordTide"
     },
     {
       "repo": "Jatinprajapati7869/lessonbinder",
-      "zh": "ローカル動画・PDF講座のためのオフライン学習管理アプリ。Ankiカードや字幕にも対応。",
-      "en": "Offline desktop course tracker for local video & PDF courses, with built-in Anki flashcards, notes and subtitles."
+      "zh": "動画やPDFの講座、ノート、Ankiカードをオフラインでまとめて管理できます。",
+      "en": "I built LessonBinder to keep local video courses, PDFs, notes and Anki cards together offline.",
+      "name": "LessonBinder"
     }
   ],
   "more": [],
   "photos": {
-    "url": "",
-    "caption": "",
-    "more": "",
-    "items": []
-  }
+    "url": "https://jatinprajapati.xyz/#photos",
+    "caption": "Things I stopped to photograph.",
+    "more": "View gallery",
+    "items": [
+      {
+        "file": "boat.webp",
+        "w": 1500,
+        "h": 1000,
+        "alt": "A boat on still water"
+      },
+      {
+        "file": "roof.webp",
+        "w": 1500,
+        "h": 880,
+        "alt": "Rooftops under a red sky"
+      },
+      {
+        "file": "stars.webp",
+        "w": 1500,
+        "h": 1000,
+        "alt": "The Milky Way at night"
+      }
+    ]
+  },
+  "showYear": false
 }
