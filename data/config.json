@@ -34,11 +34,7 @@
       "en": "the past year"
     },
     "more": "ほかにも",
-    "merged": "all merged PRs",
-    "photos": {
-      "zh": "写真",
-      "en": "Photography"
-    }
+    "merged": "all merged PRs"
   },
   "roles": {
     "author": {
@@ -82,9 +78,15 @@
   },
   "works": [
     {
+      "repo": "Jatinprajapati7869/Doodle-Desk",
+      "zh": "Windows 向けのオープンソース AI 動画編集アプリ。50 の編集スキルから選ぶか、やりたい編集を伝えると、手元の Claude Code や Codex が処理します。",
+      "en": "Doodle Desk is an open-source AI video editor for Windows. Pick one of 50 editing skills or describe the cut you want, and it runs on the Claude Code or Codex you already have. Your originals stay untouched.",
+      "name": "Doodle Desk"
+    },
+    {
       "repo": "Jatinprajapati7869/wordtide",
-      "zh": "いつもの読書の中で単語を練習できるブラウザ拡張機能です。",
-      "en": "WordTide is a browser extension I built to make vocabulary practice part of everyday reading.",
+      "zh": "英語のページの単語をいくつか、学んでいる言語に置き換えるブラウザ拡張機能です。レベルに合わせて、いつもの読書の中で単語を覚えられます。",
+      "en": "WordTide is a browser extension I built to make vocabulary practice part of everyday reading. It swaps a few words on English pages into the language you’re learning, at your level. No account or API key.",
       "name": "WordTide"
     },
     {
@@ -95,30 +97,5 @@
     }
   ],
   "more": [],
-  "photos": {
-    "url": "https://jatinprajapati.xyz/#photos",
-    "caption": "Things I stopped to photograph.",
-    "more": "View gallery",
-    "items": [
-      {
-        "file": "boat.webp",
-        "w": 1500,
-        "h": 1000,
-        "alt": "A boat on still water"
-      },
-      {
-        "file": "roof.webp",
-        "w": 1500,
-        "h": 880,
-        "alt": "Rooftops under a red sky"
-      },
-      {
-        "file": "stars.webp",
-        "w": 1500,
-        "h": 1000,
-        "alt": "The Milky Way at night"
-      }
-    ]
-  },
   "showYear": false
 }
